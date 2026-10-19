@@ -10,36 +10,36 @@
 ├───────────────────────────┤
 │ n_kv_heads        4 bytes │ <- Config.n_kv_heads (int)
 ├───────────────────────────┤
-│ vocab_size        4 bytes │ <- Config.vocab_size (int，若为负数代表权重共享)
+│ vocab_size        4 bytes │ <- Config.vocab_size (int，A negative value indicates weight sharing.)
 ├───────────────────────────┤
 │ seq_len           4 bytes │ <- Config.seq_len (int)
 ├───────────────────────────┤
-│ token_embedding   ...     │ <- [vocab_size * dim] 个 float32
+│ token_embedding   ...     │ <- [vocab_size * dim] float32
 ├───────────────────────────┤
-│ rms_att_weight    ...     │ <- [n_layers * dim] 个 float32
+│ rms_att_weight    ...     │ <- [n_layers * dim] float32
 ├───────────────────────────┤
-│ wq                ...     │ <- [n_layers * dim * (n_heads * head_size)] 个 float32
+│ wq                ...     │ <- [n_layers * dim * (n_heads * head_size)] float32
 ├───────────────────────────┤
-│ wk                ...     │ <- [n_layers * dim * (n_kv_heads * head_size)] 个 float32
+│ wk                ...     │ <- [n_layers * dim * (n_kv_heads * head_size)] float32
 ├───────────────────────────┤
-│ wv                ...     │ <- [n_layers * dim * (n_kv_heads * head_size)] 个 float32
+│ wv                ...     │ <- [n_layers * dim * (n_kv_heads * head_size)] float32
 ├───────────────────────────┤
-│ wo                ...     │ <- [n_layers * (n_heads * head_size) * dim] 个 float32
+│ wo                ...     │ <- [n_layers * (n_heads * head_size) * dim] float32
 ├───────────────────────────┤
-│ rms_ffn_weight    ...     │ <- [n_layers * dim] 个 float32
+│ rms_ffn_weight    ...     │ <- [n_layers * dim] float32
 ├───────────────────────────┤
-│ w1                ...     │ <- [n_layers * dim * hidden_dim] 个 float32
+│ w1                ...     │ <- [n_layers * dim * hidden_dim] float32
 ├───────────────────────────┤
-│ w2                ...     │ <- [n_layers * hidden_dim * dim] 个 float32
+│ w2                ...     │ <- [n_layers * hidden_dim * dim] float32
 ├───────────────────────────┤
-│ w3                ...     │ <- [n_layers * dim * hidden_dim] 个 float32
+│ w3                ...     │ <- [n_layers * dim * hidden_dim] float32
 ├───────────────────────────┤
-│ rms_final_weight  ...     │ <- [dim] 个 float32
+│ rms_final_weight  ...     │ <- [dim] float32
 ├───────────────────────────┤
-│ freq_cis_real     ...     │ <- [seq_len * (head_size / 2)] 个 float32 (RoPE 预计算余弦)
+│ freq_cis_real     ...     │ <- [seq_len * (head_size / 2)] float32 (RoPE Precompute cosine)
 ├───────────────────────────┤
-│ freq_cis_imag     ...     │ <- [seq_len * (head_size / 2)] 个 float32 (RoPE 预计算正弦)
+│ freq_cis_imag     ...     │ <- [seq_len * (head_size / 2)] float32 (RoPE Precompute sine)
 ├───────────────────────────┤
-│ wcls (可选)       ...     │ <- [vocab_size * dim] 个 float32 (仅当未共享权重时存在)
+│ wcls (Optional)  ...      │ <- [vocab_size * dim] float32 (exists only when weights are not shared)
 └───────────────────────────┘
 ```
