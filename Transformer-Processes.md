@@ -1,3 +1,4 @@
+The forward pass for a single token
 ```
 Token ID → [Lookup Embedding Table] → 288-dimensional vector x
 Repeat 6 layers:
