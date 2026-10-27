@@ -1,4 +1,0 @@
-The model processes one token at a single position at a time (`model.forward(token, pos)`), updating the KV cache internally and returning the logits for the next token. This loop consists of two phases:
-
-* Prompt phase (prefill): Here, `pos < len(prompt_tokens) - 1`. Prompt tokens are fed into the model one by one solely to populate the KV cache; the resulting logits are discarded, and the next token is simply taken from the prompt itself.
-* Generation phase (decode): Starting from the final prompt token, the model uses the logits to select the next token (via `argmax`) and then feeds that token back in as the next input.
