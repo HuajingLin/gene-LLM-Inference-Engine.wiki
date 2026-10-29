@@ -8,6 +8,7 @@ The forward pass for a single token
 ```
 <img width="800" height="455" alt="IMG_8638" src="https://github.com/user-attachments/assets/7c6264d0-a7ed-497a-b93f-42911a2c5cc7" />
 <img width="800" height="600" alt="IMG_8639" src="https://github.com/user-attachments/assets/95ffdd72-aeb7-4258-9392-900c4a3d506b" />
+
 ```diff
 # data flow
                   w["token_embedding"]                  w["rms_att"][288]                   w["wq"][288 × 288]
