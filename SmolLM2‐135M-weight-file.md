@@ -8,11 +8,20 @@ First 8 bytes: Little-endian uint64, representing the length N of the following 
 JSON Header (N bytes): Contains metadata describing each tensor.
 Data Section: Raw binary data for all weights, arranged contiguously.
 
-
-+ "model.embed_tokens.weight": {
-    "dtype": "BF16",
-    "shape": [49152, 576],
-    "data_offsets": [0, 56623104]
+# Header JSON
+{
+  "__metadata__": {
+    "format": "pt"
+  },
+  "model.embed_tokens.weight": {
+    "dtype": "F16",
+    "shape": [32000, 4096],
+    "data_offsets": [0, 262144000]
+  },
+  "model.norm.weight": {
+    "dtype": "F32",
+    "shape": [4096],
+    "data_offsets": [262144000, 262160384]
   }
-
+}
 ```
