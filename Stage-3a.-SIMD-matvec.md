@@ -123,3 +123,23 @@ prompt: 4 tokens identical; greedy: 24 of 24 generated tokens identical to trans
 Once upon a time, there was a little girl named Lily. She lived in a big house with her family, but she didn't have
 - PASS
 ```
+
+# Results
+```diff
+                        scalar		avx2		avx512
+decode                  7.6 tok/s	23.4 tok/s	23.0 tok/s
+prefil                  9.9 tok/s	30.7 tok/s	29.8 tok/s
+effective bandwidth     4.2 GB/s	12.7 GB/s	12.5 GB/s
+
+```
+## How many bytes must be read for each token?
+* During decoding, generating a single token requires reading the model's entire set of weights from memory (including the Q/K/V/O projections for each layer, the gate/up/down projections in the MLP blocks, the final `lm_head`, etc.), in addition to reading the current KV cache. Therefore:   
+bytes_per_token ≈ number of parameters × bytes per parameter + KV cache read volume.   
+* the weights are fp32 (4 bytes): approximately 540 MB/token   
+* effective bandwidth = Bytes per token × decoding speed (tokens/s)   
+12.7 GB/s ≈  0.54 GB/tokens × 23.4 tokens/s    
+
+## What do these three figures of effective bandwidth tell us?
+* Scalar 4.2 GB/s: The bottleneck is computation. The scalar code runs too slowly to fully saturate the memory bandwidth.
+* AVX2 12.7 GB/s: SIMD accelerates computation by approximately 3x, bringing performance closer to the limit of the memory bandwidth.
+* AVX-512 12.5 GB/s: Roughly the same as AVX2. This indicates that the process has become memory-bound; further increasing computational speed yields no benefit, as time is primarily spent waiting for data to be fetched from memory.
