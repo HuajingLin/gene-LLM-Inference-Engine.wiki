@@ -1,9 +1,8 @@
-```diff
-$ python tests/verify_kernels.py --exe build/gi_kernel_check
-./build/gi_kernel_bench
-for isa in scalar avx2 avx512; do ./build/gi_bench --model models/SmolLM2-135M --isa $isa --label $isa; done
-for isa in scalar avx2 avx512; do GI_ISA=$isa python tests/verify_generate_hf.py --exe build/gi_generate --model-dir models/SmolLM2-135M --hf-golden golden_hf; done
 # output:
+```diff
+# 1. Operator-level correctness testing
+$ python tests/verify_kernels.py --exe build/gi_kernel_check 
+
 instruction sets supported here: scalar, avx2, avx512
   isa=scalar  offset=0: 297 cases, worst error 1.34e-06
   isa=scalar  offset=1: 297 cases, worst error 1.34e-06
@@ -27,7 +26,11 @@ add         24     5.58e-08   n=576
 dot         24     1.24e-06   n=129
 axpy        24     4.60e-08   n=768
 rope        94     9.50e-08   HF formulation theta=100000 n=128 head=32 pos=3
-PASS  (3564 cases over 3 instruction sets, tolerance 1e-05)
+- PASS  (3564 cases over 3 instruction sets, tolerance 1e-05)
+
+# 2. Operator-level performance testing 
+$ ./build/gi_kernel_bench
+
 isa      shape               MiB    GFLOP/s         GB/s    us/call
 scalar   576x576            1.27       2.45         4.90      270.7
 avx2     576x576            1.27      42.10        84.20       15.8
@@ -41,6 +44,9 @@ avx512   576x1536           3.38      29.04        58.09       60.9
 scalar   49152x576        108.00       2.29         4.57    24777.1
 avx2     49152x576        108.00       7.77        15.53     7291.6
 avx512   49152x576        108.00       7.62        15.24     7431.4
+
+# 3. End-to-end performance testing (one run for each of the three instruction sets) model Transformer, Sampler
+$ for isa in scalar avx2 avx512; do ./build/gi_bench --model models/SmolLM2-135M --isa $isa --label $isa; done
 
 - model: models/SmolLM2-135M   label: scalar
   dim 576, layers 30, heads 9/3, vocab 49152, context 8192 | gcc 15.2.0 | NDEBUG (optimized build) | kernels: scalar
@@ -102,12 +108,17 @@ memory
 |--------|---------------|--------------|-----------------|---------|--------------|
 | avx512 | 29.8          | 23.0         | 43.038          | 6.25    | 1136.6       |
 
+# 4. End-to-End Correctness Testing (Aligned with HuggingFace)
+$ for isa in scalar avx2 avx512; do GI_ISA=$isa python tests/verify_generate_hf.py --exe build/gi_generate --model-dir models/SmolLM2-135M --hf-golden golden_hf; done
+
 prompt: 4 tokens identical; greedy: 24 of 24 generated tokens identical to transformers
 Once upon a time, there was a little girl named Lily. She lived in a big house with her family, but she didn't have
-PASS
+- PASS
+
 prompt: 4 tokens identical; greedy: 24 of 24 generated tokens identical to transformers
 Once upon a time, there was a little girl named Lily. She lived in a big house with her family, but she didn't have
-PASS
+- PASS
+
 prompt: 4 tokens identical; greedy: 24 of 24 generated tokens identical to transformers
 Once upon a time, there was a little girl named Lily. She lived in a big house with her family, but she didn't have
 - PASS
