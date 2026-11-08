@@ -1,3 +1,9 @@
+# How to Implement Performance Optimization
+* create a KernelTable in KernelTable.h file.
+* create a State save current table in kernel.cpp file.
+* Invoke the appropriate kernel based on the current state.
+* SIMD: kernels_avx2.cpp and kernels_avx512.cpp
+
 # output:
 ```diff
 # 1. Operator-level correctness testing
